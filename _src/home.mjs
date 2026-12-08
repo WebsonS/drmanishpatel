@@ -113,7 +113,7 @@ export function homePage(h) {
 </div></section>
 
 <section class="gband" aria-label="Clinics in Goa">
-  <figure class="gband__bg">${img('goa-2', 'Palm trees along a beach in Goa', { w: 1600, h: 854, sizes: '100vw' })}</figure>
+  <figure class="gband__bg">${img('treatment-room', 'A modern cosmetic surgery treatment room', { w: 1600, h: 535, sizes: '100vw' })}</figure>
   <div class="wrap gband__in"><p class="gband__t">Care close to home,<br><em>in South and North Goa.</em></p></div>
 </section>
 
