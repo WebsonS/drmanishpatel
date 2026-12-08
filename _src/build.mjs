@@ -367,10 +367,6 @@ const TEAM = [
   ['team-1', 'Dr. Levita Cardozo', 'Dermatologist', 'MBBS (Goa Medical College), DVD · Dermatosurgery, St. John’s Medical College', 'doc'],
   ['team-2', 'Dr. Carla', 'Dermatologist', 'MD Dermatology · Fellowship in Dermatosurgery, Cutis Hospital', 'doc'],
   ['team-3', 'Dr. Amruta', 'Dermatologist', 'MBBS, DVD', 'doc'],
-  ['team-doc-1', 'Reena Patel', 'Counsellor & Clinic Coordinator', '', 'staff'],
-  ['team-4', 'Pooja Rao', 'Senior Sister', '', 'staff'],
-  ['team-5', 'Suchi', 'Front Desk Manager', 'Margao clinic', 'staff'],
-  ['team-6', 'Deepika', 'Front Desk Manager', 'Panaji clinic', 'staff'],
 ];
 const memCard = ([n, name, role, cred, grp]) => `<figure class="mem"><div class="mem__img">${img(n, `${name}, ${role} at Patel Cosmetic & Plastic Surgery Center`, { w: 549, h: 549, sizes: '(max-width: 760px) 44vw, 200px' })}</div><figcaption><strong>${esc(name)}</strong><span class="mem__role">${esc(role)}</span>${cred ? `<small>${esc(cred)}</small>` : ''}</figcaption></figure>`;
 const teamBlock = () => `<section class="sec team-s" id="team" aria-labelledby="team-h"><div class="wrap">
@@ -380,7 +376,7 @@ const teamBlock = () => `<section class="sec team-s" id="team" aria-labelledby="
   <h3 class="team-s__g" data-reveal>Doctors</h3>
   <div class="team-s__row team-s__row--doc" data-stagger>${TEAM.filter((t) => t[4] === 'doc').map(memCard).join('')}</div>
   <h3 class="team-s__g" data-reveal>Clinic staff</h3>
-  <div class="team-s__row" data-stagger>${TEAM.filter((t) => t[4] === 'staff').map(memCard).join('')}</div>
+  <div class="team-s__row team-s__row--staff" data-stagger>${[1, 2, 3, 4, 5].map((i) => `<figure class="mem"><div class="mem__img">${img(`staff-${i}`, 'A member of the clinic staff', { w: 720, h: 960, sizes: '(max-width: 760px) 42vw, 220px' })}</div></figure>`).join('')}</div>
 </div></section>`;
 
 // lastmod that only moves when a page's own content changes: hash the <main> element (scripts stripped, so shared
@@ -427,13 +423,13 @@ function write(p, html) {
     <p class="about__reg" data-reveal>${REG}</p>
     <p data-reveal>His approach is simple: understand what you want, be honest about what is and is not achievable, and explain the risks before anything is decided. He plans and performs your treatment personally, and remains reachable throughout recovery.</p>
     <div class="about__sign" data-reveal><span class="sig">Manish Patel</span></div>
-    <h2 class="h3" data-reveal>Qualifications</h2>
-    <ul class="ticks" data-reveal><li>MBBS</li><li>MS, General Surgery</li><li>MCh, Plastic Surgery</li></ul>
-    <h2 class="h3" data-reveal>Positions and teaching</h2>
-    <ul class="ticks" data-reveal><li>Head, Department of Cosmetic Surgery, Wockhardt Institute of Aesthetics (2011)</li><li>Faculty, IAAPS AESURG 2022</li><li>Faculty and trainer, Botox and fillers, 7th FADS World Congress 2023</li></ul>
+    <div class="quals" data-reveal>
+      <figure class="quals__cert">${img('gmc-registration', `${SITE.reg.council} certificate of registration for ${SITE.doctor}, ${regNo(SITE.reg.no)}`, { w: 620, h: 918, sizes: '(max-width: 480px) 130px, 220px' })}</figure>
+      <div class="quals__txt"><h2 class="h3">Qualifications</h2><ul class="ticks"><li>MBBS</li><li>MS, General Surgery</li><li>MCh, Plastic Surgery</li></ul><h2 class="h3">Positions and teaching</h2><ul class="ticks"><li>Head, Department of Cosmetic Surgery, Wockhardt Institute of Aesthetics (2011)</li><li>Faculty, IAAPS AESURG 2022</li><li>Faculty and trainer, Botox and fillers, 7th FADS World Congress 2023</li></ul></div>
+    </div>
     <h2 class="h3" data-reveal>Areas of practice</h2>
     <ul class="ticks ticks--2" data-reveal>${SERVICES.map((s) => `<li><a href="/services/${s.slug}/">${s.name}</a></li>`).join('')}</ul>
-    <!-- TODO (Dr. Patel): fill SITE.reg.no in data.mjs; add society memberships and hospital affiliations with body and year. -->
+    <!-- TODO (Dr. Patel): add society memberships and hospital affiliations with body and year. -->
   </div>
 </div></section>
 ${teamBlock()}

@@ -2043,7 +2043,9 @@ body{letter-spacing:.003em}
 .guides svg{grid-column:2;grid-row:1/3}
 .svc-d__txt .ticks + p{margin-top:1rem}
 .svc-d__txt h2.qh + p{margin-bottom:.9rem}
-.about--solo{grid-template-columns:1fr;max-width:760px}
+.about--solo{grid-template-columns:1fr}
+/* bio starts on the same left edge as the page header and team section; only the text column is narrowed */
+.about--solo .about__txt{max-width:760px}
 
 /* About card, portrait photo: on tablets keep the photo beside the text as a tall portrait instead of a wide banner that crops to the face */
 .fsec .fcta__img img{object-position:50% 15%}
@@ -2056,3 +2058,13 @@ body{letter-spacing:.003em}
   .fsec .fcta__img{aspect-ratio:4/4.6}
   .fsec .fcta__img img{object-position:50% 12%}
 }
+
+/* About: certificate picture on the left, qualifications beside it, centred on each other; staff row of five photos without captions */
+.quals{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(1.25rem,4vw,2.5rem);align-items:center;margin:2rem 0 .5rem}
+.quals__cert{margin:0}
+.quals__cert img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 14px 32px -16px rgba(11,63,122,.45)}
+.quals__txt .h3{margin-top:0!important}
+.quals__txt .ticks{margin-bottom:0}
+.quals__txt .ticks + .h3{margin-top:1.8rem!important}
+@media (max-width:600px){.quals{grid-template-columns:1fr;gap:1.6rem}.quals__cert{max-width:280px}}
+.team-s__row--staff{grid-template-columns:repeat(5,1fr)}

@@ -10,7 +10,7 @@ export const SITE = {
   experience: '30+ years',
   // NMC Guidelines on Ethical Advertising (6 Oct 2026), cl. 3.2 Expl. III: every doctor's page must show the
   // State/National Medical Register number. Fill in from the registration certificate; until then the site shows "awaiting".
-  reg: { council: 'Goa Medical Council', no: '' },
+  reg: { council: 'Goa Medical Council', no: '3088' },
   tagline: 'Cosmetic & plastic surgery in Goa',
   social: {
     instagram: 'https://www.instagram.com/patelcosmeticsurgerycenter/',
