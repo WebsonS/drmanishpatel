@@ -2044,3 +2044,15 @@ body{letter-spacing:.003em}
 .svc-d__txt .ticks + p{margin-top:1rem}
 .svc-d__txt h2.qh + p{margin-bottom:.9rem}
 .about--solo{grid-template-columns:1fr;max-width:760px}
+
+/* About card, portrait photo: on tablets keep the photo beside the text as a tall portrait instead of a wide banner that crops to the face */
+.fsec .fcta__img img{object-position:50% 15%}
+@media (min-width:721px) and (max-width:1024px){
+  .fsec .fcta{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)!important}
+  .fsec .fcta__img{aspect-ratio:auto;min-height:100%!important}
+  .fsec .fcta__img img{object-position:50% 15%}
+}
+@media (max-width:720px){
+  .fsec .fcta__img{aspect-ratio:4/4.6}
+  .fsec .fcta__img img{object-position:50% 12%}
+}
