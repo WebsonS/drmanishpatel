@@ -316,7 +316,7 @@ function footer() {
       <p class="ftr__about">Cosmetic and plastic surgery in Goa, led by ${SITE.doctor}, ${SITE.creds}.</p>
       <div class="social"><a href="${SITE.social.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${ico.ig}</a><a href="${SITE.social.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${ico.fb}</a><a href="${SITE.social.youtube}" target="_blank" rel="noopener" aria-label="YouTube">${ico.yt}</a></div></div>
     <div><p class="ftr__h">Treatments</p><ul>${SERVICES.slice(0, 7).map((s) => `<li><a href="/services/${s.slug}/">${s.name}</a></li>`).join('')}<li><a href="/services/">All treatments</a></li></ul></div>
-    <div><p class="ftr__h">Clinic</p><ul><li><a href="/about/">About Dr. Patel</a></li><li><a href="/about/#team">Doctors and staff</a></li><li><a href="/blog/">Journal</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+    <div><p class="ftr__h">Clinic</p><ul><li><a href="/about/">About Dr. Patel</a></li><li><a href="/about/#team">Clinic staff</a></li><li><a href="/blog/">Journal</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
     <div><p class="ftr__h">Visit</p>${SITE.locations.map((l) => `<address><a href="/locations/${l.slug}/"><strong>${l.name}</strong></a><br>${l.street}, ${l.locality}, ${l.region} ${l.postal}<br><a href="tel:${l.phone}">${l.phoneShow}</a></address>`).join('')}</div>
   </div>
   <div class="ftr__sig wrap" aria-hidden="true"><span class="sig">Manish Patel</span></div>
@@ -361,20 +361,11 @@ const locationsBlock = () => `<section class="sec sec--sand"><div class="wrap">
   <div class="locs" data-stagger>${SITE.locations.map((l, i) => `<article class="loc"><div class="loc__img">${img(i ? 'panaji-ot' : 'margao-ot', `Operation theatre at the ${l.city} clinic`, { w: 1200, h: 800 })}<span class="loc__city">${l.city}</span></div><div class="loc__b"><address>${l.street}<br>${l.locality}, ${l.region} ${l.postal}</address><div class="loc__a"><a class="btn btn--sm" href="tel:${l.phone}"><span>${l.phoneShow}</span></a><a class="link" href="/locations/${l.slug}/">Directions ${ico.arrow}</a></div></div></article>`).join('')}</div>
 </div></section>`;
 
-// Team: one consistent frame for every portrait so mixed-quality photos read as a set.
-// Names, roles and qualifications as listed on the clinic's current About page.
-const TEAM = [
-  ['team-1', 'Dr. Levita Cardozo', 'Dermatologist', 'MBBS (Goa Medical College), DVD · Dermatosurgery, St. John’s Medical College', 'doc'],
-  ['team-2', 'Dr. Carla', 'Dermatologist', 'MD Dermatology · Fellowship in Dermatosurgery, Cutis Hospital', 'doc'],
-  ['team-3', 'Dr. Amruta', 'Dermatologist', 'MBBS, DVD', 'doc'],
-];
-const memCard = ([n, name, role, cred, grp]) => `<figure class="mem"><div class="mem__img">${img(n, `${name}, ${role} at Patel Cosmetic & Plastic Surgery Center`, { w: 549, h: 549, sizes: '(max-width: 760px) 44vw, 200px' })}</div><figcaption><strong>${esc(name)}</strong><span class="mem__role">${esc(role)}</span>${cred ? `<small>${esc(cred)}</small>` : ''}</figcaption></figure>`;
+// Team: clinic staff photos only, shown without names or locations.
 const teamBlock = () => `<section class="sec team-s" id="team" aria-labelledby="team-h"><div class="wrap">
   <div class="team-s__top">
     <h2 class="hd hd--l" id="team-h" data-reveal>The people <em>behind your care.</em></h2>
   </div>
-  <h3 class="team-s__g" data-reveal>Doctors</h3>
-  <div class="team-s__row team-s__row--doc" data-stagger>${TEAM.filter((t) => t[4] === 'doc').map(memCard).join('')}</div>
   <h3 class="team-s__g" data-reveal>Clinic staff</h3>
   <div class="team-s__row team-s__row--staff" data-stagger>${[1, 2, 3, 4, 5].map((i) => `<figure class="mem"><div class="mem__img">${img(`staff-${i}`, 'A member of the clinic staff', { w: 720, h: 960, sizes: '(max-width: 760px) 42vw, 220px' })}</div></figure>`).join('')}</div>
 </div></section>`;
