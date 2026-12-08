@@ -39,7 +39,7 @@ export function homePage(h) {
 </section>
 
 <section class="fsec" aria-labelledby="fcta-h"><div class="wrap"><div class="fcta">
-  <figure class="fcta__img">${img('dr-arms', 'Dr. Manish Patel in a suit and red tie, arms folded, in a hospital ward', { w: 1132, h: 1390, sizes: '(max-width: 860px) 92vw, 460px' })}</figure>
+  <figure class="fcta__img">${img('dr-suit', 'Dr. Manish Patel in a dark suit and purple tie at his clinic', { w: 1086, h: 1448, sizes: '(max-width: 860px) 92vw, 460px' })}</figure>
   <div class="fcta__txt">
     <p class="fcta__kick">About Dr. Manish Patel</p>
     <h2 id="fcta-h" class="fcta__h">Cosmetic &amp; plastic surgery&nbsp;<em>in&nbsp;Goa.</em></h2>
@@ -126,7 +126,7 @@ export function homePage(h) {
   <div class="visit__grid">
     <div class="visit__side">
       <div class="clin">${SITE.locations.map((l, i) => `<article class="clin__c clin__c--${l.slug}">
-        <div class="clin__img">${img(i ? 'goa-2' : 'goa-1', '', { w: 1200, h: 800, sizes: '(max-width: 760px) 92vw, 380px' })}<span class="clin__tag">${i ? 'North Goa' : 'South Goa'}</span></div>
+        <div class="clin__img">${img(i ? 'panaji-ot' : 'margao-ot', `Operation theatre at the ${l.city} clinic`, { w: 1200, h: 800, sizes: '(max-width: 760px) 92vw, 380px' })}<span class="clin__tag">${i ? 'North Goa' : 'South Goa'}</span></div>
         <div class="clin__b">
           <h3>${l.city} clinic</h3>
           <address>${ico.pin}<span>${l.street}, ${l.locality}, ${l.region} ${l.postal}</span></address>
